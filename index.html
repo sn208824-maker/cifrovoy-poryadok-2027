@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Цифровой порядок в школе — 2027 · SkAi</title>
+<style>
+
+  :root {
+    --primary: #0F4C81;
+    --primary-dark: #0A3459;
+    --emerald: #0E7A5F;
+    --emerald-soft: #E6F4F0;
+    --gold: #D4A138;
+    --gold-light: #F5E6C4;
+    --bg: #FAF6EE;
+    --card: #FFFFFF;
+    --text: #1B2A3D;
+    --muted: #5A6B7C;
+    --border: #E5DCC8;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .kz-ornament-bar {
+    height: 14px;
+    width: 100%;
+    background-color: var(--primary);
+    background-image:
+      linear-gradient(135deg, rgba(212,161,56,0.92) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(212,161,56,0.92) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(212,161,56,0.92) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(212,161,56,0.92) 25%, var(--primary) 25%);
+    background-position: 14px 0, 14px 0, 0 0, 0 0;
+    background-size: 28px 14px;
+    background-repeat: repeat-x;
+    border-bottom: 2px solid var(--gold);
+  }
+  .kz-ornament-thin {
+    height: 8px;
+    width: 100%;
+    background-color: var(--emerald);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(212,161,56,0.85) 0 4px, transparent 4px 10px),
+      repeating-linear-gradient(-45deg, rgba(212,161,56,0.85) 0 4px, transparent 4px 10px);
+    background-size: 20px 8px;
+  }
+  .topbar {
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 65%, #125E8A 100%);
+    color: #fff;
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(10, 52, 89, 0.18);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--gold), #E6BC5C);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 9px 15px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold {
+    background: linear-gradient(135deg, #E2B24A, var(--gold));
+    color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(212, 161, 56, 0.35);
+  }
+  .btn-gold:hover { filter: brightness(1.05); }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { filter: brightness(1.08); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--primary); background: #F5F9FC; }
+  .btn-danger { background: #FFF1F0; color: #B42318; border: 1px solid #FECDCA; }
+  .btn-danger:hover { background: #FEE4E2; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 56px; }
+  .hero-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDFBF5 55%, #F3F8FC 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    padding: 28px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--gold), var(--emerald));
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(14, 122, 95, 0.2);
+  }
+  .hero-title {
+    font-size: clamp(24px, 3.2vw, 34px);
+    line-height: 1.18;
+    color: var(--primary-dark);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .hero-region { color: var(--muted); font-size: 15px; font-weight: 500; margin-bottom: 18px; }
+  .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .meta-box { background: #FAF6EE; border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; }
+  .meta-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .meta-val { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .hero-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    box-shadow: 0 14px 32px rgba(15, 76, 129, 0.16);
+    background: var(--primary-dark);
+  }
+  .hero-img-wrap img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .hero-img-caption {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(10, 52, 89, 0.86);
+    color: #F5E6C4;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 161, 56, 0.6);
+  }
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 14px;
+    flex-wrap: wrap;
+  }
+  .section-heading h2 { font-size: 20px; color: var(--primary-dark); font-weight: 800; }
+  .section-sub { font-size: 13.5px; color: var(--muted); }
+  .tiles-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .tile {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 4px 14px rgba(15, 76, 129, 0.05);
+  }
+  .tile:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(15, 76, 129, 0.12); }
+  .tile-badge { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; }
+  .tile-b1 { background: #E7F1FA; color: var(--primary); }
+  .tile-b2 { background: #E6F4F0; color: var(--emerald); }
+  .tile-b3 { background: #FDF3DC; color: #9A6E12; }
+  .tile-b4 { background: #EDF2FA; color: #2B4C7E; }
+  .tile-b5 { background: #FBECE8; color: #B44123; }
+  .tile-title { font-weight: 700; font-size: 14.5px; color: var(--primary-dark); }
+  .tile-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .search-panel {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 26px;
+    box-shadow: var(--shadow);
+  }
+  .search-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .search-input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: #FAF6EE;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .search-input:focus { border-color: var(--primary); background: #fff; }
+  .cats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cat-pill {
+    border: 1.5px solid var(--border);
+    background: #FAF6EE;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22); }
+  .faq-stats { margin: 18px 0 12px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .faq-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .faq-item {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .faq-item.open { border-color: var(--primary); box-shadow: 0 8px 24px rgba(15, 76, 129, 0.09); }
+  .faq-q-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 17px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .faq-q-left { display: flex; flex-direction: column; gap: 6px; }
+  .faq-cat-tag { display: inline-block; width: fit-content; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .tag-gosuslugi { background: #E6F4F0; color: var(--emerald); }
+  .tag-bilimclass { background: #E7F1FA; color: var(--primary); }
+  .tag-contacts { background: #FDF3DC; color: #9A6E12; }
+  .tag-parents { background: #F2ECF9; color: #5B3B8C; }
+  .tag-safety { background: #FDECEB; color: #B42318; }
+  .faq-q-text { font-size: 16px; font-weight: 700; color: var(--primary-dark); line-height: 1.35; }
+  .faq-chevron {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #FAF6EE;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--primary);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); background: var(--primary); color: #fff; border-color: var(--primary); }
+  .faq-body { display: none; padding: 0 20px 18px; border-top: 1px dashed var(--border); margin-top: 2px; }
+  .faq-item.open .faq-body { display: block; }
+  .faq-answer { padding-top: 14px; font-size: 14.8px; color: var(--text); white-space: pre-line; }
+  .faq-action-wrap { margin-top: 13px; }
+  .contacts-card {
+    margin-top: 28px;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 26px;
+    border: 2px solid var(--gold);
+    box-shadow: var(--shadow);
+  }
+  .contacts-card h2 { font-size: 20px; margin-bottom: 16px; color: #F5E6C4; }
+  .contacts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .contact-box { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 14px; padding: 14px; }
+  .contact-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #F5E6C4; font-weight: 700; margin-bottom: 5px; }
+  .contact-val { font-size: 14px; font-weight: 600; word-break: break-word; }
+  .editor-panel {
+    display: none;
+    background: #FFFFFF;
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 14px 36px rgba(15, 76, 129, 0.14);
+  }
+  .editor-panel.active { display: block; }
+  .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .editor-header h2 { font-size: 20px; color: var(--primary-dark); }
+  .editor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12.5px; font-weight: 700; color: var(--primary-dark); }
+  .field input, .field textarea, .field select {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #FAF6EE;
+    color: var(--text);
+  }
+  .field textarea { min-height: 76px; resize: vertical; }
+  .editor-faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; margin-bottom: 18px; }
+  .editor-faq-row { background: #FAF6EE; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; }
+  .editor-faq-top { display: grid; grid-template-columns: 1fr 220px auto; gap: 10px; margin-bottom: 10px; }
+  .editor-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--border);
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 34, 58, 0.68);
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 22px;
+    max-width: 720px;
+    width: 100%;
+    border: 2px solid var(--gold);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+  .modal-head {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-body { padding: 22px; }
+  .qr-poster-preview {
+    margin-top: 16px;
+    background: #FAF6EE;
+    border: 3px solid var(--primary);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+  }
+  .qr-poster-preview h3 { color: var(--primary-dark); font-size: 20px; margin-bottom: 6px; }
+  .qr-poster-sub { color: var(--emerald); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+  .qr-canvas-wrap {
+    display: inline-block;
+    background: #fff;
+    padding: 14px;
+    border-radius: 16px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.12);
+  }
+  .qr-poster-hints { margin-top: 14px; font-size: 13.5px; color: var(--text); }
+  .qr-url-note { margin-top: 8px; font-size: 12px; color: var(--muted); word-break: break-all; }
+  footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; padding: 18px 10px 8px; border-top: 1px solid var(--border); }
+  .skai-mark { display: inline-block; font-weight: 800; color: var(--primary); letter-spacing: 0.4px; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  @media (max-width: 900px) {
+    .hero-card { grid-template-columns: 1fr; padding: 20px; }
+    .tiles-grid { grid-template-columns: repeat(2, 1fr); }
+    .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+    .editor-grid { grid-template-columns: 1fr; }
+    .editor-faq-top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .container { padding: 16px 14px 40px; }
+    .hero-meta { grid-template-columns: 1fr; }
+    .tiles-grid { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr; }
+    .topbar-inner { justify-content: center; text-align: center; }
+    .faq-q-btn { padding: 14px 15px; }
+    .faq-body { padding: 0 15px 15px; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #qrPosterArea, #qrPosterArea * { visibility: visible; }
+    #qrPosterArea {
+      position: fixed;
+      inset: 12mm;
+      border: 4px solid #0F4C81;
+      border-radius: 18px;
+      background: #FAF6EE !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+  }
+
+/* === PORTAL NAVIGATION & TABS === */
+.portal-tabs-bar { background: #FFFFFF; border-bottom: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15,76,129,0.06); }
+.portal-tabs-inner { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.portal-tab-btn { appearance: none; border: 1.5px solid var(--border); background: var(--bg); color: var(--primary-dark); font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 12px; cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 8px; }
+.portal-tab-btn:hover { border-color: var(--primary); background: #EEF5FB; }
+.portal-tab-btn.active { background: linear-gradient(135deg, var(--primary), #15629E); color: #FFFFFF; border-color: var(--primary); box-shadow: 0 6px 16px rgba(15,76,129,0.22); }
+.portal-tab-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(15,76,129,0.12); color: var(--primary-dark); }
+.portal-tab-btn.active .portal-tab-num { background: var(--gold); color: var(--primary-dark); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+html[data-standalone-qr='true'] .portal-tabs-bar, html[data-standalone-qr='true'] #tab-checklist, html[data-standalone-qr='true'] #tab-phishing { display: none !important; }
+html[data-standalone-qr='true'] #tab-qr { display: block !important; }
+/* === CHECKLIST STYLES === */
+.chk-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.chk-card h2 { font-size: 19px; color: var(--primary-dark); margin-bottom: 4px; }
+.chk-passport-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.chk-passport-grid .field-wide { grid-column: 1 / -1; }
+.chk-passport-grid label { display: block; font-size: 12.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 5px; }
+.chk-passport-grid input { width: 100%; padding: 10px 13px; border: 1.5px solid var(--border); border-radius: 11px; font-family: inherit; font-size: 14px; color: var(--text); background: #FFFEFA; transition: border-color 0.15s; }
+.chk-passport-grid input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,0.1); }
+.vshk-dash { position: sticky; top: 62px; z-index: 30; background: linear-gradient(135deg, #0A3459 0%, #0F4C81 65%, #0E6B6B 100%); color: #FFFFFF; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 22px; box-shadow: 0 12px 28px rgba(10,52,89,0.22); border: 1.5px solid rgba(212,161,56,0.55); }
+.vshk-dash-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.vshk-metrics { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.vshk-pill { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.vshk-pill.yes { background: rgba(14,122,95,0.45); border-color: rgba(130,235,200,0.5); }
+.vshk-pill.part { background: rgba(212,161,56,0.35); border-color: rgba(247,212,122,0.6); }
+.vshk-pill.no { background: rgba(180,35,24,0.45); border-color: rgba(255,165,155,0.55); }
+.vshk-level-badge { font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #FFFFFF; }
+.vshk-level-badge.lvl-high { background: #10B981; color: #052E23; }
+.vshk-level-badge.lvl-mid { background: #F5C353; color: #3D2800; }
+.vshk-level-badge.lvl-low { background: #F87171; color: #450A0A; }
+.vshk-progress-track { height: 8px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+.vshk-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #D4A138, #34D399); border-radius: 999px; transition: width 0.25s ease; }
+.chk-section-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; }
+.chk-section-head { background: linear-gradient(90deg, #0F4C81 0%, #145D96 100%); color: #FFFFFF; padding: 13px 20px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chk-section-head h3 { font-size: 15.5px; font-weight: 700; margin: 0; }
+.chk-sec-counter { background: rgba(255,255,255,0.18); padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.chk-item { padding: 16px 20px; border-bottom: 1px solid #EFE7D6; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.chk-item:last-child { border-bottom: none; }
+.chk-item:nth-child(even) { background: #FDFBF6; }
+.chk-num { width: 32px; height: 32px; border-radius: 10px; background: #EEF5FB; color: var(--primary); font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; border: 1px solid #D3E4F3; flex-shrink: 0; }
+.chk-item-text { font-size: 14.5px; color: var(--text); font-weight: 500; margin-bottom: 10px; }
+.chk-item-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.status-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.st-btn { appearance: none; border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; transition: all 0.15s ease; }
+.st-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+.st-btn.active-yes { background: #0E7A5F; border-color: #0E7A5F; color: #FFFFFF; box-shadow: 0 4px 10px rgba(14,122,95,0.25); }
+.st-btn.active-part { background: #D4A138; border-color: #C28F28; color: #2A1C00; box-shadow: 0 4px 10px rgba(212,161,56,0.28); }
+.st-btn.active-no { background: #C83A2B; border-color: #B42318; color: #FFFFFF; box-shadow: 0 4px 10px rgba(180,35,24,0.25); }
+.chk-comment-input { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 13.5px; color: var(--text); background: #FFFFFF; }
+.chk-comment-input:focus { outline: none; border-color: var(--primary); }
+.chk-summary-textarea { width: 100%; min-height: 130px; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 14px; line-height: 1.55; color: var(--text); background: #FFFEFA; resize: vertical; margin-top: 10px; }
+.chk-summary-textarea:focus { outline: none; border-color: var(--primary); }
+.chk-action-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.btn-docx-main { background: linear-gradient(135deg, #0E7A5F 0%, #0A5E49 100%); color: #FFFFFF; border: none; padding: 13px 22px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; box-shadow: 0 8px 20px rgba(14,122,95,0.28); transition: transform 0.15s, box-shadow 0.15s; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; }
+.btn-docx-main:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(14,122,95,0.36); }
+.autosave-hint { font-size: 12.5px; color: var(--emerald); font-weight: 600; }
+.phishing-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.phishing-preview-box { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+.phishing-preview-box img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.phishing-info-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+.phishing-info-card h2 { font-size: 24px; color: var(--primary-dark); margin-bottom: 10px; }
+.phishing-steps { list-style: none; margin: 16px 0 22px; display: grid; gap: 10px; }
+.phishing-steps li { background: #FAF6EE; border-left: 4px solid var(--gold); border-radius: 10px; padding: 11px 14px; font-size: 14.5px; }
+.qr-subtoolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,76,129,0.05); }
+@media (max-width: 860px) { .phishing-grid { grid-template-columns: 1fr; } .chk-passport-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .portal-tabs-inner { padding: 8px 12px; gap: 6px; } .portal-tab-btn { font-size: 13px; padding: 8px 12px; flex: 1 1 auto; justify-content: center; } .vshk-dash { position: static; padding: 14px; } .chk-card { padding: 16px; } .chk-item { padding: 14px; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; } .chk-comment-input { min-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="kz-ornament-bar"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-pill"><span class="brand-badge">SkAi · 2027</span><span>Цифровой порядок в школе — 2027</span></div>
+    <div style="font-size:13px; color:#E2EEF8; font-weight:500;">Управленческий комплект для школ Казахстана · Работает прямо в браузере</div>
+  </div>
+</header>
+<nav class="portal-tabs-bar" aria-label="Разделы комплекта">
+  <div class="portal-tabs-inner">
+    <button type="button" class="portal-tab-btn active" data-tab="checklist"><span class="portal-tab-num">1</span> Интерактивный чек-лист 2027</button>
+    <button type="button" class="portal-tab-btn" data-tab="qr"><span class="portal-tab-num">2</span> Школьный QR-справочник</button>
+    <button type="button" class="portal-tab-btn" data-tab="phishing"><span class="portal-tab-num">3</span> Памятка по фишингу</button>
+  </div>
+</nav>
+<main class="container">
+  <div class="tab-panel active" id="tab-checklist">
+<section class="hero-card">
+  <div>
+    <div class="hero-eyebrow">Интерактивный инструмент ВШК · 1-е полугодие 2027 · РК</div>
+    <h1 class="hero-title">Чек-лист проверки цифровой безопасности школы</h1>
+    <div class="hero-region">Заполните паспорт проверки и все 30 пунктов прямо в браузере (ЭЦП, НОБД, «Balazhan», BilimClass, Закон РК № 94-V) — система сама посчитает % готовности и сформирует готовый документ Word (.docx) для справки ВШК.</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+      <button type="button" class="btn-docx-main" id="btnDownloadFilledDocxTop">Скачать заполненный чек-лист (Word .docx)</button>
+      <a href="downloads/02_Chek_list_cifrovaya_bezopasnost_2027.docx" download class="btn btn-outline">Скачать пустой шаблон (.docx)</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="assets/cover_checklist_web.jpg" alt="Чек-лист проверки цифровой безопасности школы 2027">
+    <div class="hero-img-caption">Самоаудит ВШК · 30 пунктов</div>
+  </div>
+</section>
+<section class="chk-card">
+  <h2>Паспорт проверки</h2>
+  <div class="section-sub">Эти данные автоматически попадут в шапку и блок подписей скачанного документа Word (.docx).</div>
+  <div class="chk-passport-grid">
+    <div class="field-wide"><label for="chkSchoolName">Полное наименование школы</label><input id="chkSchoolName" type="text" placeholder="Например: КГУ «Общеобразовательная школа № 1»"></div>
+    <div><label for="chkRegion">Город / район</label><input id="chkRegion" type="text" placeholder="Например: Костанайская область, Денисовский район"></div>
+    <div><label for="chkDate">Дата проверки</label><input id="chkDate" type="text" placeholder="Например: 15.01.2027"></div>
+    <div><label for="chkInspector">Проверяющий (замдиректора по информатизации)</label><input id="chkInspector" type="text" placeholder="Фамилия И. О."></div>
+    <div><label for="chkDirector">Директор школы</label><input id="chkDirector" type="text" placeholder="Фамилия И. О."></div>
+  </div>
+</section>
+<section class="vshk-dash" id="vshkSummaryBar" aria-label="Живая панель расчёта для ВШК">
+  <div class="vshk-dash-top">
+    <div class="vshk-metrics">
+      <span class="vshk-pill">Заполнено: <strong id="statAnswered">0 / 30</strong></span>
+      <span class="vshk-pill yes">Да: <strong id="statYes">0</strong></span>
+      <span class="vshk-pill part">Частично: <strong id="statPart">0</strong></span>
+      <span class="vshk-pill no">Нет: <strong id="statNo">0</strong></span>
+      <span class="vshk-pill">Готовность: <strong id="statPercent">0%</strong> (<span id="statPoints">0 / 60 б.</span>)</span>
+    </div>
+    <span class="vshk-level-badge" id="statLevelBadge">Ожидает заполнения</span>
+  </div>
+  <div class="vshk-progress-track"><div class="vshk-progress-fill" id="vshkProgressFill"></div></div>
+</section>
+<div id="checklistSectionsRoot"></div>
+<section class="chk-card">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+    <div>
+      <h2>Итоговый вывод и приоритетные меры для справки ВШК</h2>
+      <div class="section-sub">Нажмите кнопку справа, чтобы автоматически собрать все пункты со статусом «Нет» и «Частично» в готовый деловой абзац.</div>
+    </div>
+    <button type="button" class="btn btn-gold" id="btnAutoSummary">Сформировать вывод автоматически</button>
+  </div>
+  <textarea id="chkSummary" class="chk-summary-textarea" placeholder="Здесь появится готовый текст вывода для справки ВШК — вы можете отредактировать его вручную перед скачиванием Word..."></textarea>
+  <div class="chk-action-bar">
+    <button type="button" class="btn-docx-main" id="btnDownloadFilledDocx">Скачать заполненный чек-лист (Word .docx)</button>
+    <a href="downloads/02_Chek_list_cifrovaya_bezopasnost_2027.docx" download class="btn btn-outline">Скачать пустой шаблон (.docx)</a>
+    <button type="button" class="btn btn-outline" id="btnClearChecklist">Очистить форму</button>
+    <span class="autosave-hint" id="autosaveHint">Черновик сохраняется в браузере</span>
+  </div>
+</section>
+  </div>
+  <div class="tab-panel" id="tab-qr">
+    <div class="qr-subtoolbar">
+      <div style="font-size:14px; font-weight:700; color:var(--primary-dark);">Автономный QR-справочник для родителей и педагогов</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold" id="btnQrModal" type="button">QR-плакат на стенд</button>
+        <button class="btn btn-primary" id="btnToggleEditor" type="button">Настроить под свою школу</button>
+      </div>
+    </div>
+<section class="editor-panel" id="editorPanel" aria-label="Настройка справочника под школу">
+    <div class="editor-header">
+      <div>
+        <h2>Режим настройки под вашу школу</h2>
+        <div class="section-sub">Изменения сразу видны на странице. В конце нажмите «Скачать готовый HTML для своей школы».</div>
+      </div>
+      <button class="btn btn-outline" id="btnCloseEditor" type="button">Скрыть редактор</button>
+    </div>
+    <div class="editor-grid">
+      <div class="field"><label for="edSchoolName">Полное название школы</label><input id="edSchoolName" type="text"></div>
+      <div class="field"><label for="edRegion">Регион / отдел образования</label><input id="edRegion" type="text"></div>
+      <div class="field"><label for="edAddress">Адрес школы</label><input id="edAddress" type="text"></div>
+      <div class="field"><label for="edPhone">Телефон приёмной</label><input id="edPhone" type="text"></div>
+      <div class="field"><label for="edEmail">Официальный e-mail</label><input id="edEmail" type="text"></div>
+      <div class="field"><label for="edWorkHours">Режим работы школы</label><input id="edWorkHours" type="text"></div>
+      <div class="field"><label for="edDirectorHours">Приём граждан директором</label><input id="edDirectorHours" type="text"></div>
+      <div class="field"><label for="edLinkWebsite">Ссылка на сайт школы</label><input id="edLinkWebsite" type="text"></div>
+      <div class="field"><label for="edLinkBilim">Ссылка на BilimClass</label><input id="edLinkBilim" type="text"></div>
+      <div class="field"><label for="edLinkEgov">Ссылка на госуслуги / приём (eGov / портал)</label><input id="edLinkEgov" type="text"></div>
+    </div>
+    <div class="section-heading" style="margin-top:8px;">
+      <h2 style="font-size:17px;">Вопросы и ответы (ЧАВО)</h2>
+      <button class="btn btn-emerald" id="btnAddFaq" type="button">+ Добавить вопрос</button>
+    </div>
+    <div class="editor-faq-list" id="editorFaqList"></div>
+    <div class="editor-footer-bar">
+      <button class="btn btn-outline" id="btnResetDefault" type="button">Сбросить к образцу</button>
+      <button class="btn btn-primary" id="btnDownloadHtml" type="button">Скачать готовый HTML для своей школы</button>
+    </div>
+  </section>
+
+  <section class="hero-card">
+    <div>
+      <div class="hero-eyebrow">Официальный цифровой справочник для родителей и педагогов · 2027</div>
+      <h1 class="hero-title" id="viewSchoolName"></h1>
+      <div class="hero-region" id="viewRegion"></div>
+      <div class="hero-meta">
+        <div class="meta-box">
+          <div class="meta-label">Режим работы</div>
+          <div class="meta-val" id="viewWorkHours"></div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Приёмная школы</div>
+          <div class="meta-val" id="viewPhone"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="#faq-section" class="btn btn-primary">Найти ответ на вопрос</a>
+        <a href="#contacts-block" class="btn btn-outline">Контакты и график приёма</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img id="heroIllustration" src="assets/hero_qr_guide_web.jpg" alt="Школьный QR-справочник — цифровой помощник школы">
+      <div class="hero-img-caption">Цифровой порядок · 2027</div>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>Быстрые переходы</h2>
+    <span class="section-sub">Главные сервисы школы в один клик</span>
+  </div>
+  <section class="tiles-grid">
+    <a class="tile" id="tileBilim" href="#" target="_blank" rel="noopener">
+      <div class="tile-badge tile-b1">Б</div>
+      <div class="tile-title">BilimClass</div>
+      <div class="tile-desc">Электронный журнал, оценки и домашние задания</div>
+    </a>
+    <a class="tile" id="tileEgov" href="#" target="_blank" rel="noopener">
+      <div class="tile-badge tile-b2">Г</div>
+      <div class="tile-title">Госуслуги / Приём</div>
+      <div class="tile-desc">Приём в 1 и 10 класс, перевод между школами</div>
+    </a>
+    <a class="tile" id="tileSchedule" href="#faq-section">
+      <div class="tile-badge tile-b3">Р</div>
+      <div class="tile-title">Расписание</div>
+      <div class="tile-desc">Уроки, звонки и режим обучения в морозы</div>
+    </a>
+    <a class="tile" id="tileWebsite" href="#" target="_blank" rel="noopener">
+      <div class="tile-badge tile-b4">С</div>
+      <div class="tile-title">Сайт школы</div>
+      <div class="tile-desc">Новости, документы и официальные объявления</div>
+    </a>
+    <a class="tile" id="tileContact" href="#contacts-block">
+      <div class="tile-badge tile-b5">К</div>
+      <div class="tile-title">Связаться со школой</div>
+      <div class="tile-desc">Приёмная, директор, психолог и e-mail</div>
+    </a>
+  </section>
+
+  <section class="search-panel" id="faq-section">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="Поиск по вопросам: например, 1 класс, BilimClass, справка, мороз, фишинг...">
+      <button type="button" class="btn btn-outline" id="btnClearSearch">Сбросить</button>
+    </div>
+    <div class="cats-row" id="catsRow">
+      <button type="button" class="cat-pill active" data-cat="all">Все вопросы</button>
+      <button type="button" class="cat-pill" data-cat="gosuslugi">Госуслуги и приём</button>
+      <button type="button" class="cat-pill" data-cat="bilimclass">BilimClass и расписание</button>
+      <button type="button" class="cat-pill" data-cat="contacts">Контакты и график работы</button>
+      <button type="button" class="cat-pill" data-cat="parents">Частые вопросы родителей</button>
+      <button type="button" class="cat-pill" data-cat="safety">Цифровая безопасность</button>
+    </div>
+  </section>
+
+  <div class="faq-stats" id="faqStats"></div>
+  <section class="faq-grid" id="faqGrid"></section>
+
+  <section class="contacts-card" id="contacts-block">
+    <h2>Контакты и график работы школы</h2>
+    <div class="contacts-grid">
+      <div class="contact-box">
+        <div class="contact-label">Адрес</div>
+        <div class="contact-val" id="viewAddress"></div>
+      </div>
+      <div class="contact-box">
+        <div class="contact-label">Телефон приёмной</div>
+        <div class="contact-val" id="viewPhone2"></div>
+      </div>
+      <div class="contact-box">
+        <div class="contact-label">Электронная почта</div>
+        <div class="contact-val" id="viewEmail"></div>
+      </div>
+      <div class="contact-box">
+        <div class="contact-label">Приём директора</div>
+        <div class="contact-val" id="viewDirectorHours"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  </div>
+  <div class="tab-panel" id="tab-phishing">
+    <section class="phishing-grid">
+      <div class="phishing-preview-box"><img src="assets/03_Pamyatka_pedagogam_fishing_WhatsApp.png" alt="Памятка педагогам: осторожно, фейковый директор в WhatsApp и Telegram"></div>
+      <div class="phishing-info-card">
+        <div class="hero-eyebrow" style="margin-bottom:10px;">Защита коллектива от мошенников · 2027</div>
+        <h2>Наглядная памятка педагогам про фишинг и фейковые аккаунты «директора»</h2>
+        <p style="color:var(--muted); font-size:15px;">Готовый комплект для быстрой профилактики в учительском чате и на стенде учительской: помогает педагогам за 30 секунд распознать поддельное сообщение от имени руководителя, сохранить ключи ЭЦП и SMS-коды.</p>
+        <ul class="phishing-steps">
+          <li><strong>Карточка PNG (1080×1350):</strong> идеально подходит для пересылки в общешкольный WhatsApp или Telegram без потери качества текста.</li>
+          <li><strong>Редактируемая памятка Word (.docx, 1 стр. A4):</strong> внизу есть готовое поле, куда можно вписать ФИО, кабинет и служебный телефон замдиректора по информатизации вашей школы перед печатью.</li>
+        </ul>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="downloads/03_Pamyatka_pedagogam_fishing_WhatsApp.png" download class="btn-docx-main" style="text-decoration:none;">Скачать картинку для WhatsApp (PNG)</a>
+          <a href="downloads/03_Pamyatka_pedagogam_fishing.docx" download class="btn btn-primary" style="text-decoration:none;">Скачать редактируемую памятку (Word .docx)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <div class="kz-ornament-thin" style="border-radius:999px; margin-bottom:14px;"></div>
+    <div>Комплект «Цифровой порядок в школе — 2027» · Авторская разработка <span class="skai-mark">SkAi</span> · Автономный веб-инструмент для администрации школ РК</div>
+  </footer>
+</main>
+<div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="qrModalTitle">Офлайн-генератор QR-плаката на стенд (A4)</h3>
+      <button type="button" class="btn btn-glass" id="btnCloseQrModal" style="padding:6px 12px;">Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="qrUrlInput">Вставьте ссылку, по которой размещён справочник вашей школы (сайт школы, облако и т. д.)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="qrUrlInput" type="url" style="flex:1; min-width:220px;" placeholder="https://school.edu.kz/qr-spravochnik.html">
+          <button type="button" class="btn btn-primary" id="btnBuildQr">Сгенерировать QR</button>
+        </div>
+      </div>
+      <div class="qr-poster-preview" id="qrPosterArea">
+        <div class="kz-ornament-thin" style="border-radius:999px; margin-bottom:14px;"></div>
+        <h3 id="posterSchoolName"></h3>
+        <div class="qr-poster-sub">Официальный QR-справочник для родителей и педагогов</div>
+        <div class="qr-canvas-wrap">
+          <canvas id="qrCanvas" width="260" height="260"></canvas>
+        </div>
+        <div class="qr-poster-hints">
+          <strong>Наведите камеру смартфона на QR-код</strong><br>
+          Госуслуги и приём в 1/10 класс · BilimClass · Расписание · Контакты · Цифровая безопасность
+        </div>
+        <div class="qr-url-note" id="posterUrlLabel"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="btnDownloadQrPng">Скачать QR как PNG</button>
+        <button type="button" class="btn btn-gold" id="btnPrintPoster">Распечатать плакат A4</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script id="school-data" type="application/json">{"schoolName":"КГУ «Общеобразовательная школа № ___»","region":"Управление образования · Республика Казахстан","address":"ул. Абая, д. ___, приёмная — 1 этаж","phone":"+7 (7XX) XXX-XX-XX","email":"school@edu.kz","workHours":"Пн–Пт: 08:00–18:00 · Сб: 08:30–13:00","directorHours":"Ср, Пт: 14:00–17:00 (приёмная директора)","links":{"bilimclass":"https://bilimclass.kz","egov":"https://egov.kz","schedule":"#faq-schedule","website":"https://school.edu.kz","contact":"#contacts-block"},"faqs":[{"id":"faq-grade1","category":"gosuslugi","q":"Как подать заявление на приём ребёнка в 1 класс?","a":"Приём документов в 1 класс осуществляется в электронном формате через портал eGov.kz (или региональный портал приёма) с 1 апреля по 31 августа. Необходимые документы: заявление родителя (законного представителя), медицинская справка о состоянии здоровья (форма № 065/у), паспорт здоровья ребёнка (форма № 052-2/у) и цифровое фото 3×4 см (2 шт.).","btnLabel":"Открыть eGov.kz","btnUrl":"https://egov.kz"},{"id":"faq-grade10","category":"gosuslugi","q":"Приём в 10 класс: сроки и необходимые документы","a":"Приём в 10 класс проводится после получения аттестата об основном среднем образовании (июнь–август). Потребуются заявление родителя или учащегося, подлинник аттестата за 9 класс и актуальная медицинская карта. Заявление подаётся онлайн через портал госуслуг или при консультации в приёмной школы.","btnLabel":"","btnUrl":""},{"id":"faq-transfer","category":"gosuslugi","q":"Как оформить перевод ребёнка из другой школы или в другую школу?","a":"Перевод между школами оформляется в электронном виде через портал eGov.kz — собирать бумажные открепительные талоны не требуется. Достаточно подать заявку на портале, выбрать принимающую школу и дождаться уведомления о зачислении (обычно 1–3 рабочих дня). Личное дело передаётся в установленном порядке.","btnLabel":"Перейти на eGov.kz","btnUrl":"https://egov.kz"},{"id":"faq-spravka","category":"gosuslugi","q":"Как получить справку с места учёбы?","a":"Справку с места учёбы (для пособий, секций, ЦОНа или других организаций) можно заказать у секретаря в приёмной школы или через классного руководителя. Срок подготовки — 1 рабочий день. Для получения назовите ФИО ученика, класс и место предъявления справки.","btnLabel":"","btnUrl":""},{"id":"faq-bilimclass","category":"bilimclass","q":"Как войти в BilimClass и восстановить забытый пароль?","a":"Логин и первичный пароль родителя и ученика выдаются классным руководителем или администратором BilimClass в школе. Если вы забыли пароль, воспользуйтесь кнопкой восстановления на странице входа или напишите классному руководителю для сброса доступа. Не передавайте логин и пароль третьим лицам.","btnLabel":"Открыть BilimClass","btnUrl":"https://bilimclass.kz"},{"id":"faq-schedule","category":"bilimclass","q":"Где посмотреть актуальное расписание уроков и звонков?","a":"Актуальное расписание уроков, замены учителей и домашние задания всегда отображаются в системе BilimClass. Также расписание звонков и смен размещено на официальном сайте школы и на информационном стенде в фойе 1-го этажа.","btnLabel":"Перейти в BilimClass","btnUrl":"https://bilimclass.kz"},{"id":"faq-frost","category":"bilimclass","q":"Как проходит обучение в сильные морозы или при штормовом предупреждении?","a":"Решение о переводе классов на дистанционный формат принимается по официальным температурным нормам отдела образования. Официальное уведомление публикуется рано утром на сайте и в соцсетях школы и доводится через классных руководителей. В дистанционный день уроки и задания размещаются в BilimClass.","btnLabel":"","btnUrl":""},{"id":"faq-director","category":"contacts","q":"График личного приёма директора и заместителей директора","a":"Приём родителей и граждан по личным вопросам ведётся по утверждённому графику в приёмной школы (см. блок контактов ниже). По срочным вопросам можно предварительно записаться по телефону приёмной или направить обращение на официальную электронную почту школы.","btnLabel":"","btnUrl":""},{"id":"faq-psychologist","category":"contacts","q":"Как обратиться к педагогу-психологу или социальному педагогу?","a":"В школе работает служба психолого-педагогического сопровождения. Родители и учащиеся могут обратиться к педагогу-психологу и социальному педагогу в рабочие часы школы — конфиденциальность гарантируется. Также круглосуточно действует республиканский бесплатный контакт-центр по вопросам семьи и защиты прав детей: 111.","btnLabel":"","btnUrl":""},{"id":"faq-food","category":"parents","q":"Горячее питание и социальная поддержка (Фонд всеобуча)","a":"Учащиеся 1–4 классов и дети из социально уязвимых категорий обеспечиваются бесплатным горячим питанием в соответствии с действующими нормами РК. Для оформления поддержки из Фонда всеобуча (школьная форма, канцтовары, льготное питание) обратитесь к социальному педагогу школы с подтверждающими документами.","btnLabel":"","btnUrl":""},{"id":"faq-illness","category":"parents","q":"Что делать, если ребёнок заболел и пропустит уроки?","a":"Обязательно предупредите классного руководителя до начала уроков. После выздоровления необходимо предоставить медицинскую справку из поликлиники — это позволит официально закрыть пропуски и при необходимости согласовать график сдачи СОР/СОЧ.","btnLabel":"","btnUrl":""},{"id":"faq-clubs","category":"parents","q":"Как записать ребёнка в бесплатные кружки и спортивные секции?","a":"В школе действуют кружки по интересам, робототехнике, творчеству и спортивные секции. Актуальный перечень и график занятий можно узнать у классного руководителя или на стенде дополнительного образования. Запись бесплатная, по заявлению родителя.","btnLabel":"","btnUrl":""},{"id":"faq-pd","category":"safety","q":"Зачем подписываются два отдельных согласия на обработку персональных данных?","a":"В соответствии с Законом РК «О персональных данных и их защите» № 94-V и требованиями по работе с НОБД и модулем «Balazhan» родители подписывают два раздельных согласия: одно — на обработку данных ребёнка (учебный процесс, соцпаспорт, психолого-педагогическое сопровождение), и отдельное — на обработку персональных данных самого родителя. Школа обеспечивает защиту сведений и не передаёт их посторонним лицам.","btnLabel":"","btnUrl":""},{"id":"faq-phishing","category":"safety","q":"Осторожно, фишинг и мошенники! Как проверить сообщение от «директора» или «учителя»?","a":"Администрация и педагоги школы НИКОГДА не просят в WhatsApp или Telegram перевести деньги, продиктовать SMS-код от eGov / банка, передать файлы ЭЦП или «пообщаться с куратором из ведомства». Если пришло странное сообщение даже с фотографией знакомого сотрудника — не отвечайте, перезвоните в приёмную школы по обычному номеру телефона.","btnLabel":"","btnUrl":""}]}</script>
+<script>
+
+const OfflineQR = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let v = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 256) v ^= 285; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+  const VERSIONS = [
+    null,
+    [1,  26, 10, 1, 16, 0,  0, []],
+    [2,  44, 16, 1, 28, 0,  0, [6, 18]],
+    [3,  70, 26, 1, 44, 0,  0, [6, 22]],
+    [4, 100, 18, 2, 32, 0,  0, [6, 26]],
+    [5, 134, 24, 2, 43, 0,  0, [6, 30]],
+    [6, 172, 16, 4, 27, 0,  0, [6, 34]],
+    [7, 196, 18, 4, 31, 0,  0, [6, 22, 38]],
+    [8, 242, 22, 2, 38, 2, 39, [6, 24, 42]],
+    [9, 292, 22, 3, 36, 2, 37, [6, 26, 46]],
+    [10,346, 26, 4, 43, 1, 44, [6, 28, 50]]
+  ];
+  const FORMAT_M = [0x5412, 0x5125, 0x5E7C, 0x5B4B, 0x45F9, 0x40CE, 0x4F97, 0x4AA0];
+  const VERSION_INFO = { 7: 0x07C94, 8: 0x085BC, 9: 0x09A99, 10: 0x0A4D3 };
+
+  function rsGenPoly(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecLen - 1] = 0;
+      for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+    }
+    return rem;
+  }
+
+  function encode(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    while (ver <= 10) {
+      const row = VERSIONS[ver];
+      const cap = row[3] * row[4] + row[5] * row[6];
+      const headerBits = 4 + (ver < 10 ? 8 : 16);
+      if (Math.ceil((headerBits + bytes.length * 8) / 8) <= cap) break;
+      ver++;
+    }
+    if (ver > 10) throw new Error("URL слишком длинный для QR-кода (макс. ~210 байт)");
+    const row = VERSIONS[ver];
+    const ecLen = row[2], g1b = row[3], g1d = row[4], g2b = row[5], g2d = row[6], align = row[7];
+    const dataCap = g1b * g1d + g2b * g2d;
+
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    for (const b of bytes) pushBits(b, 8);
+    for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataBytes.push(b);
+    }
+    const padBytes = [0xEC, 0x11];
+    let pIdx = 0;
+    while (dataBytes.length < dataCap) { dataBytes.push(padBytes[pIdx]); pIdx ^= 1; }
+
+    const blocks = [], ecs = [];
+    let off = 0;
+    for (let i = 0; i < g1b; i++) { const blk = dataBytes.slice(off, off + g1d); off += g1d; blocks.push(blk); ecs.push(rsEncode(blk, ecLen)); }
+    for (let i = 0; i < g2b; i++) { const blk = dataBytes.slice(off, off + g2d); off += g2d; blocks.push(blk); ecs.push(rsEncode(blk, ecLen)); }
+
+    const codewords = [];
+    const maxData = Math.max(g1d, g2d);
+    for (let i = 0; i < maxData; i++) for (const b of blocks) if (i < b.length) codewords.push(b[i]);
+    for (let i = 0; i < ecLen; i++) for (const e of ecs) codewords.push(e[i]);
+
+    const size = ver * 4 + 17;
+    const mat = Array.from({ length: size }, () => new Int8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, dark) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = dark ? 1 : -1; isFunc[r][c] = 1; }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFunc(r, c, dark);
+        }
+      }
+    };
+    drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+    for (let i = 8; i < size - 8; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+
+    for (const r0 of align) {
+      for (const c0 of align) {
+        if (isFunc[r0][c0]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i <= 8; i++) { if (!isFunc[8][i]) isFunc[8][i] = 1; if (!isFunc[i][8]) isFunc[i][8] = 1; }
+    for (let i = size - 8; i < size; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+    setFunc(size - 8, 8, true);
+
+    if (ver >= 7) {
+      const vi = VERSION_INFO[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = ((vi >> i) & 1) === 1;
+        const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+        setFunc(a, b, bit); setFunc(b, a, bit);
+      }
+    }
+
+    const dataBits = [];
+    for (const cw of codewords) for (let i = 7; i >= 0; i--) dataBits.push((cw >> i) & 1);
+    let bitIdx = 0, upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (!isFunc[r][c]) {
+            const bit = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+            mat[r][c] = bit ? 1 : -1;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    const maskConds = [
+      (r, c) => (r + c) % 2 === 0,
+      (r, c) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+    ];
+
+    function applyFormat(grid, m) {
+      const f = FORMAT_M[m];
+      for (let i = 0; i <= 5; i++) grid[8][i] = ((f >> (14 - i)) & 1) ? 1 : -1;
+      grid[8][7] = ((f >> 8) & 1) ? 1 : -1;
+      grid[8][8] = ((f >> 7) & 1) ? 1 : -1;
+      grid[7][8] = ((f >> 6) & 1) ? 1 : -1;
+      for (let i = 9; i < 15; i++) grid[14 - i][8] = ((f >> (14 - i)) & 1) ? 1 : -1;
+      for (let i = 0; i < 8; i++) grid[size - 1 - i][8] = ((f >> (14 - i)) & 1) ? 1 : -1;
+      for (let i = 8; i < 15; i++) grid[8][size - 15 + i] = ((f >> (14 - i)) & 1) ? 1 : -1;
+    }
+
+    let bestScore = Infinity, bestGrid = null;
+    for (let m = 0; m < 8; m++) {
+      const g = mat.map(row => Int8Array.from(row));
+      const cond = maskConds[m];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!isFunc[r][c] && cond(r, c)) g[r][c] = -g[r][c];
+        }
+      }
+      applyFormat(g, m);
+      let score = 0, darkCount = 0;
+      for (let r = 0; r < size; r++) {
+        let runR = 1, runC = 1;
+        for (let c = 0; c < size; c++) {
+          if (g[r][c] === 1) darkCount++;
+          if (c > 0) {
+            if (g[r][c] === g[r][c - 1]) { runR++; if (runR === 5) score += 3; else if (runR > 5) score++; } else runR = 1;
+            if (g[c][r] === g[c - 1][r]) { runC++; if (runC === 5) score += 3; else if (runC > 5) score++; } else runC = 1;
+          }
+          if (r > 0 && c > 0 && g[r][c] === g[r-1][c] && g[r][c] === g[r][c-1] && g[r][c] === g[r-1][c-1]) score += 3;
+        }
+      }
+      score += Math.floor(Math.abs((darkCount * 100) / (size * size) - 50) / 5) * 10;
+      if (score < bestScore) { bestScore = score; bestGrid = g; }
+    }
+    return { size, grid: bestGrid };
+  }
+
+  function renderToCanvas(canvas, text) {
+    const { size, grid } = encode(text);
+    const quiet = 4;
+    const total = size + quiet * 2;
+    const scale = Math.max(5, Math.floor(260 / total));
+    const px = total * scale;
+    canvas.width = px;
+    canvas.height = px;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = "#0A3459";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (grid[r][c] === 1) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+  }
+  return { renderToCanvas };
+})();
+
+const CAT_LABELS = {
+  gosuslugi: ["Госуслуги и приём", "tag-gosuslugi"],
+  bilimclass: ["BilimClass и расписание", "tag-bilimclass"],
+  contacts: ["Контакты и график работы", "tag-contacts"],
+  parents: ["Частые вопросы родителей", "tag-parents"],
+  safety: ["Цифровая безопасность", "tag-safety"]
+};
+
+const initialConfig = JSON.parse(document.getElementById("school-data").textContent);
+let config = structuredClone(initialConfig);
+let activeCat = "all";
+let searchQuery = "";
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function renderView() {
+  $("viewSchoolName").textContent = config.schoolName;
+  $("viewRegion").textContent = config.region;
+  $("viewWorkHours").textContent = config.workHours;
+  $("viewPhone").textContent = config.phone;
+  $("viewAddress").textContent = config.address;
+  $("viewPhone2").textContent = config.phone;
+  $("viewEmail").textContent = config.email;
+  $("viewDirectorHours").textContent = config.directorHours;
+  $("posterSchoolName").textContent = config.schoolName;
+
+  $("tileBilim").href = config.links.bilimclass || "#faq-section";
+  $("tileEgov").href = config.links.egov || "#faq-section";
+  $("tileWebsite").href = config.links.website || "#faq-section";
+  renderFaqs();
+}
+
+function renderFaqs() {
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = config.faqs.filter(item => {
+    const matchCat = activeCat === "all" || item.category === activeCat;
+    const matchQ = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  $("faqStats").textContent = filtered.length
+    ? ("Показано вопросов: " + filtered.length + " из " + config.faqs.length)
+    : "По вашему запросу ничего не найдено. Попробуйте изменить слова поиска или выбрать «Все вопросы».";
+
+  const grid = $("faqGrid");
+  grid.innerHTML = "";
+  filtered.forEach((item, idx) => {
+    const catInfo = CAT_LABELS[item.category] || ["Общее", "tag-parents"];
+    const card = document.createElement("article");
+    card.className = "faq-item" + (idx === 0 && !q ? " open" : "");
+    card.id = item.id || ("faq-item-" + idx);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "faq-q-btn";
+
+    const left = document.createElement("div");
+    left.className = "faq-q-left";
+    const tag = document.createElement("span");
+    tag.className = "faq-cat-tag " + catInfo[1];
+    tag.textContent = catInfo[0];
+    const qSpan = document.createElement("span");
+    qSpan.className = "faq-q-text";
+    qSpan.textContent = item.q;
+    left.append(tag, qSpan);
+
+    const chev = document.createElement("span");
+    chev.className = "faq-chevron";
+    chev.textContent = "⌄";
+    btn.append(left, chev);
+    btn.addEventListener("click", () => card.classList.toggle("open"));
+
+    const body = document.createElement("div");
+    body.className = "faq-body";
+    const ans = document.createElement("div");
+    ans.className = "faq-answer";
+    ans.textContent = item.a;
+    body.appendChild(ans);
+
+    if (item.btnLabel && item.btnUrl) {
+      const wrap = document.createElement("div");
+      wrap.className = "faq-action-wrap";
+      const a = document.createElement("a");
+      a.className = "btn btn-outline";
+      a.href = item.btnUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = item.btnLabel + " →";
+      wrap.appendChild(a);
+      body.appendChild(wrap);
+    }
+
+    card.append(btn, body);
+    grid.appendChild(card);
+  });
+}
+
+function populateEditor() {
+  $("edSchoolName").value = config.schoolName;
+  $("edRegion").value = config.region;
+  $("edAddress").value = config.address;
+  $("edPhone").value = config.phone;
+  $("edEmail").value = config.email;
+  $("edWorkHours").value = config.workHours;
+  $("edDirectorHours").value = config.directorHours;
+  $("edLinkWebsite").value = config.links.website || "";
+  $("edLinkBilim").value = config.links.bilimclass || "";
+  $("edLinkEgov").value = config.links.egov || "";
+  renderEditorFaqs();
+}
+
+function renderEditorFaqs() {
+  const list = $("editorFaqList");
+  list.innerHTML = "";
+  config.faqs.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "editor-faq-row";
+    const top = document.createElement("div");
+    top.className = "editor-faq-top";
+
+    const qInput = document.createElement("input");
+    qInput.type = "text";
+    qInput.value = item.q;
+    qInput.placeholder = "Текст вопроса";
+    qInput.addEventListener("input", e => { config.faqs[idx].q = e.target.value; renderView(); });
+
+    const catSel = document.createElement("select");
+    Object.entries(CAT_LABELS).forEach(([k, arr]) => {
+      const opt = document.createElement("option");
+      opt.value = k; opt.textContent = arr[0];
+      if (k === item.category) opt.selected = true;
+      catSel.appendChild(opt);
+    });
+    catSel.addEventListener("change", e => { config.faqs[idx].category = e.target.value; renderView(); });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn btn-danger";
+    delBtn.textContent = "Удалить";
+    delBtn.addEventListener("click", () => { config.faqs.splice(idx, 1); renderEditorFaqs(); renderView(); });
+
+    top.append(qInput, catSel, delBtn);
+
+    const aArea = document.createElement("textarea");
+    aArea.value = item.a;
+    aArea.placeholder = "Подробный ответ для родителей и педагогов";
+    aArea.style.width = "100%";
+    aArea.addEventListener("input", e => { config.faqs[idx].a = e.target.value; renderView(); });
+
+    row.append(top, aArea);
+    list.appendChild(row);
+  });
+}
+
+function bindEditorInputs() {
+  const map = [
+    ["edSchoolName", v => config.schoolName = v],
+    ["edRegion", v => config.region = v],
+    ["edAddress", v => config.address = v],
+    ["edPhone", v => config.phone = v],
+    ["edEmail", v => config.email = v],
+    ["edWorkHours", v => config.workHours = v],
+    ["edDirectorHours", v => config.directorHours = v],
+    ["edLinkWebsite", v => config.links.website = v],
+    ["edLinkBilim", v => config.links.bilimclass = v],
+    ["edLinkEgov", v => config.links.egov = v]
+  ];
+  map.forEach(([id, setter]) => {
+    $(id).addEventListener("input", e => { setter(e.target.value); renderView(); });
+  });
+}
+
+function downloadConfiguredHtml() {
+  const docClone = document.documentElement.cloneNode(true);
+  docClone.setAttribute('data-standalone-qr', 'true');
+  const ed = docClone.querySelector('#editorPanel');
+  if (ed) ed.classList.remove('active');
+  const modal = docClone.querySelector('#qrModal');
+  if (modal) modal.classList.remove('open');
+  const toast = docClone.querySelector('#toast');
+  if (toast) toast.classList.remove('show');
+  try {
+    const srcImg = document.getElementById('heroIllustration');
+    const cloneImg = docClone.querySelector('#heroIllustration');
+    if (srcImg && cloneImg && srcImg.complete && srcImg.naturalWidth > 0 && !srcImg.src.startsWith('data:')) {
+      const c = document.createElement('canvas');
+      c.width = srcImg.naturalWidth;
+      c.height = srcImg.naturalHeight;
+      c.getContext('2d').drawImage(srcImg, 0, 0);
+      cloneImg.setAttribute('src', c.toDataURL('image/jpeg', 0.86));
+    }
+  } catch (e) {}
+  const dataScript = docClone.querySelector('#school-data');
+  if (dataScript) dataScript.textContent = JSON.stringify(config);
+  const htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+  const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Shkolny_QR_spravochnik_gotovyy.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Готовый HTML-файл вашей школы сохранён!');
+}
+
+function updateQrCode() {
+  const url = ($("qrUrlInput").value || "").trim() || config.links.website || "https://school.edu.kz";
+  try {
+    OfflineQR.renderToCanvas($("qrCanvas"), url);
+    $("posterUrlLabel").textContent = url;
+  } catch (err) {
+    showToast(err.message || "Ошибка генерации QR");
+  }
+}
+
+$("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderFaqs(); });
+$("btnClearSearch").addEventListener("click", () => {
+  searchQuery = "";
+  $("searchInput").value = "";
+  activeCat = "all";
+  document.querySelectorAll(".cat-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === "all"));
+  renderFaqs();
+});
+$("catsRow").addEventListener("click", e => {
+  const pill = e.target.closest(".cat-pill");
+  if (!pill) return;
+  activeCat = pill.dataset.cat;
+  document.querySelectorAll(".cat-pill").forEach(p => p.classList.toggle("active", p === pill));
+  renderFaqs();
+});
+$("tileSchedule").addEventListener("click", () => {
+  activeCat = "bilimclass";
+  document.querySelectorAll(".cat-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === "bilimclass"));
+  renderFaqs();
+});
+$("btnToggleEditor").addEventListener("click", () => {
+  const panel = $("editorPanel");
+  const willOpen = !panel.classList.contains("active");
+  panel.classList.toggle("active", willOpen);
+  if (willOpen) { populateEditor(); panel.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+$("btnCloseEditor").addEventListener("click", () => $("editorPanel").classList.remove("active"));
+$("btnAddFaq").addEventListener("click", () => {
+  config.faqs.unshift({
+    id: "faq-custom-" + Date.now(),
+    category: "parents",
+    q: "Новый вопрос для родителей",
+    a: "Введите здесь подробный ответ вашей школы.",
+    btnLabel: "",
+    btnUrl: ""
+  });
+  renderEditorFaqs();
+  renderView();
+  showToast("Добавлен новый вопрос в начало списка");
+});
+$("btnResetDefault").addEventListener("click", () => {
+  config = structuredClone(initialConfig);
+  populateEditor();
+  renderView();
+  showToast("Настройки сброшены к образцу");
+});
+$("btnDownloadHtml").addEventListener("click", downloadConfiguredHtml);
+$("btnQrModal").addEventListener("click", () => {
+  if (!$("qrUrlInput").value) $("qrUrlInput").value = config.links.website || "https://school.edu.kz/qr";
+  $("posterSchoolName").textContent = config.schoolName;
+  updateQrCode();
+  $("qrModal").classList.add("open");
+});
+$("btnCloseQrModal").addEventListener("click", () => $("qrModal").classList.remove("open"));
+$("qrModal").addEventListener("click", e => { if (e.target === $("qrModal")) $("qrModal").classList.remove("open"); });
+$("btnBuildQr").addEventListener("click", () => { updateQrCode(); showToast("QR-код обновлён офлайн"); });
+$("btnPrintPoster").addEventListener("click", () => window.print());
+$("btnDownloadQrPng").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = $("qrCanvas").toDataURL("image/png");
+  a.download = "QR_kod_shkoly.png";
+  a.click();
+  showToast("QR-код сохранён как PNG");
+});
+
+bindEditorInputs();
+renderView();
+
+</script>
+<script>
+const PureZipDocx = (function() {
+  const crcTable = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[i] = c >>> 0;
+  }
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function strToUtf8(str) { return new TextEncoder().encode(str); }
+  function xmlEsc(str) {
+    return String(str || '')
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+  function buildZip(files) {
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const nameBytes = strToUtf8(file.name);
+      const dataBytes = typeof file.content === 'string' ? strToUtf8(file.content) : file.content;
+      const crc = crc32(dataBytes);
+      const size = dataBytes.length;
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, dataBytes);
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+      offset += lh.length + dataBytes.length;
+    }
+    let centralSize = 0;
+    for (let i = 0; i < centralParts.length; i++) centralSize += centralParts[i].length;
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+    const out = new Uint8Array(offset + centralSize + 22);
+    let pos = 0;
+    for (let i = 0; i < localParts.length; i++) { out.set(localParts[i], pos); pos += localParts[i].length; }
+    for (let i = 0; i < centralParts.length; i++) { out.set(centralParts[i], pos); pos += centralParts[i].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+  function pXml(text, opts) {
+    opts = opts || {};
+    const align = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : '';
+    const sb = opts.spaceBefore !== undefined ? ' w:before="' + opts.spaceBefore + '"' : '';
+    const sa = opts.spaceAfter !== undefined ? ' w:after="' + opts.spaceAfter + '"' : ' w:after="0"';
+    const kn = opts.keepNext ? '<w:keepNext/>' : '';
+    const bold = opts.bold ? '<w:b/>' : '';
+    const szVal = opts.size ? Math.round(opts.size * 2) : 19;
+    const sz = '<w:sz w:val="' + szVal + '"/><w:szCs w:val="' + szVal + '"/>';
+    const color = '<w:color w:val="' + (opts.color || '1B2A3D') + '"/>';
+    const lines = String(text || '').split(/\r?\n/);
+    return lines.map(function(line) {
+      return '<w:p><w:pPr>' + kn + align + '<w:spacing' + sb + sa + ' w:line="240" w:lineRule="auto"/></w:pPr>' +
+        '<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>' + bold + sz + color + '</w:rPr>' +
+        '<w:t xml:space="preserve">' + xmlEsc(line) + '</w:t></w:r></w:p>';
+    }).join('');
+  }
+  function tcXml(contentXml, widthDxa, opts) {
+    opts = opts || {};
+    const fill = opts.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.fill + '"/>' : '';
+    const topM = opts.padV !== undefined ? opts.padV : 75;
+    const sideM = opts.padH !== undefined ? opts.padH : 110;
+    const borders = opts.borders || '';
+    const vAlign = '<w:vAlign w:val="' + (opts.vAlign || 'center') + '"/>';
+    return '<w:tc><w:tcPr><w:tcW w:w="' + widthDxa + '" w:type="dxa"/>' + borders + fill +
+      '<w:tcMar><w:top w:w="' + topM + '" w:type="dxa"/><w:bottom w:w="' + topM + '" w:type="dxa"/><w:left w:w="' + sideM + '" w:type="dxa"/><w:right w:w="' + sideM + '" w:type="dxa"/></w:tcMar>' +
+      vAlign + '</w:tcPr>' + contentXml + '</w:tc>';
+  }
+  function tblBordersXml(color, sz) {
+    color = color || 'D9CEB8'; sz = sz || 4;
+    return '<w:tblBorders>' +
+      '<w:top w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '<w:left w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '<w:bottom w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '<w:right w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '<w:insideH w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '<w:insideV w:val="single" w:sz="' + sz + '" w:space="0" w:color="' + color + '"/>' +
+      '</w:tblBorders>';
+  }
+  function generateChecklistDocx(payload) {
+    const bodyParts = [];
+    const bannerBorders = '<w:tcBorders><w:top w:val="single" w:sz="18" w:space="0" w:color="D4A138"/><w:bottom w:val="single" w:sz="18" w:space="0" w:color="D4A138"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/></w:tcBorders>';
+    const bannerContent =
+      pXml('КОМПЛЕКТ «ЦИФРОВОЙ ПОРЯДОК В ШКОЛЕ — 2027»  ·  SkAi', { align: 'center', bold: true, size: 9.5, color: 'F7D47A', spaceAfter: 60 }) +
+      pXml('ЧЕК-ЛИСТ ПРОВЕРКИ ЦИФРОВОЙ БЕЗОПАСНОСТИ ШКОЛЫ', { align: 'center', bold: true, size: 15, color: 'FFFFFF', spaceAfter: 60 }) +
+      pXml('на 1-е полугодие 2027 года · Заполненный протокол самоаудита (РК)', { align: 'center', size: 9.5, color: 'E2EEF8', spaceAfter: 0 });
+    bodyParts.push('<w:tbl><w:tblPr><w:tblW w:w="10206" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="10206"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>' + tcXml(bannerContent, 10206, { fill: '0F4C81', padV: 140, padH: 180, borders: bannerBorders }) + '</w:tr></w:tbl>');
+    bodyParts.push(pXml('', { size: 6, spaceAfter: 60 }));
+    const pRows = [
+      ['Наименование организации образования', payload.schoolName || '___________________________________________________________'],
+      ['Город / район', payload.region || '___________________________________________________________'],
+      ['Дата проведения проверки', payload.date || '«____» ________________________ 2027 г.'],
+      ['Проверяющий (замдиректора по информатизации)', payload.inspector || '___________________________________________________________'],
+      ['Руководитель (директор школы)', payload.director || '___________________________________________________________']
+    ];
+    const passRowsXml = pRows.map(function(r) {
+      return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + tcXml(pXml(r[0], { bold: true, size: 9.5, color: '0A3459' }), 3600, { fill: 'FAF6EE', padV: 70, padH: 110 }) + tcXml(pXml(r[1], { size: 9.5, color: '1B2A3D' }), 6606, { fill: 'FFFFFF', padV: 70, padH: 110 }) + '</w:tr>';
+    }).join('');
+    bodyParts.push('<w:tbl><w:tblPr><w:tblW w:w="10206" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/>' + tblBordersXml('D4A138', 6) + '</w:tblPr><w:tblGrid><w:gridCol w:w="3600"/><w:gridCol w:w="6606"/></w:tblGrid>' + passRowsXml + '</w:tbl>');
+    const colW = [567, 5440, 1700, 2499];
+    for (let sIdx = 0; sIdx < payload.sections.length; sIdx++) {
+      const sec = payload.sections[sIdx];
+      bodyParts.push(pXml(sec.title, { bold: true, size: 11, color: '0F4C81', spaceBefore: 160, spaceAfter: 60, keepNext: true }));
+      const hdrRow = '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' +
+        tcXml(pXml('№', { align: 'center', bold: true, size: 8.5, color: 'FFFFFF' }), colW[0], { fill: '0F4C81', padV: 60, padH: 70 }) +
+        tcXml(pXml('Пункт проверки', { bold: true, size: 8.5, color: 'FFFFFF' }), colW[1], { fill: '0F4C81', padV: 60, padH: 90 }) +
+        tcXml(pXml('Статус', { align: 'center', bold: true, size: 8.5, color: 'FFFFFF' }), colW[2], { fill: '0F4C81', padV: 60, padH: 70 }) +
+        tcXml(pXml('Комментарий / срок', { bold: true, size: 8.5, color: 'FFFFFF' }), colW[3], { fill: '0F4C81', padV: 60, padH: 90 }) + '</w:tr>';
+      const dataRows = sec.items.map(function(item, idx) {
+        const bg = idx % 2 === 1 ? 'FAF6EE' : 'FFFFFF';
+        let stLabel = 'Не отмечено', stFill = 'F3F4F6', stColor = '5A6B7C';
+        if (item.status === 'yes') { stLabel = 'Да (2 б.)'; stFill = 'E6F4F0'; stColor = '0E7A5F'; }
+        else if (item.status === 'part') { stLabel = 'Частично (1 б.)'; stFill = 'FEF7E0'; stColor = '9A6B10'; }
+        else if (item.status === 'no') { stLabel = 'Нет (0 б.)'; stFill = 'FDECEC'; stColor = 'B42318'; }
+        return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+          tcXml(pXml(String(item.num), { align: 'center', bold: true, size: 8.5, color: '0F4C81' }), colW[0], { fill: bg, padV: 60, padH: 60 }) +
+          tcXml(pXml(item.text, { size: 8.5, color: '1B2A3D' }), colW[1], { fill: bg, padV: 60, padH: 90 }) +
+          tcXml(pXml(stLabel, { align: 'center', bold: true, size: 8.5, color: stColor }), colW[2], { fill: stFill, padV: 60, padH: 60 }) +
+          tcXml(pXml(item.comment || '—', { size: 8.5, color: item.comment ? '1B2A3D' : '8A99A8' }), colW[3], { fill: bg, padV: 60, padH: 85 }) + '</w:tr>';
+      }).join('');
+      bodyParts.push('<w:tbl><w:tblPr><w:tblW w:w="10206" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/>' + tblBordersXml('D9CEB8', 4) + '</w:tblPr><w:tblGrid><w:gridCol w:w="' + colW[0] + '"/><w:gridCol w:w="' + colW[1] + '"/><w:gridCol w:w="' + colW[2] + '"/><w:gridCol w:w="' + colW[3] + '"/></w:tblGrid>' + hdrRow + dataRows + '</w:tbl>');
+    }
+    bodyParts.push(pXml('ИТОГОВЫЙ ВЫВОД ДЛЯ СПРАВКИ ВШК', { bold: true, size: 11.5, color: '0F4C81', spaceBefore: 200, spaceAfter: 80, keepNext: true }));
+    const s = payload.stats;
+    const lvlFill = s.levelKey === 'high' ? 'E6F4F0' : s.levelKey === 'mid' ? 'FEF7E0' : s.levelKey === 'low' ? 'FDECEC' : 'F3F4F6';
+    const lvlColor = s.levelKey === 'high' ? '0E7A5F' : s.levelKey === 'mid' ? '9A6B10' : s.levelKey === 'low' ? 'B42318' : '5A6B7C';
+    const sumRows = [
+      ['Подсчёт результатов', 'Заполнено пунктов: ' + s.answered + ' из 30\n«Да» (×2 б.): ' + s.yes + '   |   «Частично» (×1 б.): ' + s.part + '   |   «Нет» (0 б.): ' + s.no + '\nИтого баллов: ' + s.points + ' из 60   ·   Процент готовности: ' + s.percent + '%', 'FFFFFF', '1B2A3D', false],
+      ['Уровень цифровой готовности', s.levelLabel, lvlFill, lvlColor, true],
+      ['Итоговый вывод и приоритетные меры для справки ВШК', payload.summary || 'Замечания и приоритетные меры не указаны.', 'FFFFFF', '1B2A3D', false],
+      ['Проверку провёл', 'Заместитель директора по информатизации: ' + (payload.inspector || '_______________________') + '   / Подпись: _________________ /', 'FFFFFF', '1B2A3D', false],
+      ['С результатами ознакомлен(а)', 'Директор школы: ' + (payload.director || '_______________________') + '   / Подпись: _________________ /   Дата: ' + (payload.date || '«___» ________ 2027 г.'), 'FFFFFF', '1B2A3D', false]
+    ];
+    const sumXml = sumRows.map(function(r) {
+      return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + tcXml(pXml(r[0], { bold: true, size: 9.5, color: '0A3459' }), 3400, { fill: 'FAF6EE', padV: 80, padH: 110 }) + tcXml(pXml(r[1], { bold: r[4], size: 9.5, color: r[3] }), 6806, { fill: r[2], padV: 80, padH: 110 }) + '</w:tr>';
+    }).join('');
+    bodyParts.push('<w:tbl><w:tblPr><w:tblW w:w="10206" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/>' + tblBordersXml('0F4C81', 6) + '</w:tblPr><w:tblGrid><w:gridCol w:w="3400"/><w:gridCol w:w="6806"/></w:tblGrid>' + sumXml + '</w:tbl>');
+    bodyParts.push(pXml('Комплект «Цифровой порядок в школе — 2027» · SkAi · Сформировано в интерактивном чек-листе', { align: 'center', size: 8.5, color: '5A6B7C', spaceBefore: 140 }));
+    const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + bodyParts.join('') + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="737" w:right="850" w:bottom="737" w:left="850" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="1B2A3D"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/></w:style></w:styles>';
+    const contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+    const relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+    const docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    return buildZip([
+      { name: '[Content_Types].xml', content: contentTypesXml },
+      { name: '_rels/.rels', content: relsXml },
+      { name: 'word/_rels/document.xml.rels', content: docRelsXml },
+      { name: 'word/styles.xml', content: stylesXml },
+      { name: 'word/document.xml', content: documentXml }
+    ]);
+  }
+  return { generateChecklistDocx: generateChecklistDocx };
+})();
+
+(function() {
+  const STORAGE_KEY = 'skai_cifrovoy_poryadok_checklist_2027_v1';
+  const SECTIONS = [{"title":"Раздел 1. Учётные записи, пароли и ключи ЭЦП (НОБД, «Balazhan», BilimClass, «Ұстаз»)","items":[[1,"Издан актуальный приказ директора на 2027 год о закреплении ответственных за НОБД, модуль «Balazhan», BilimClass, «Ұстаз» и сайт школы."],[2,"У каждого уполномоченного сотрудника (администратор НОБД, психолог, соцпедагог) оформлен личный доступ — вход под чужой ЭЦП исключён."],[3,"Сотрудники под подпись ознакомлены с запретом передачи файлов личной ЭЦП, паролей и SMS-кодов коллегам и третьим лицам."],[4,"Учётные записи уволившихся, переведённых или ушедших в длительный отпуск сотрудников своевременно заблокированы во всех системах."],[5,"Для административных аккаунтов (BilimClass, сайт, почта, соцсети) используются сложные уникальные пароли (от 10 символов) и 2FA, где доступно."]]},{"title":"Раздел 2. Персональные данные и письменные согласия (Закон РК № 94-V)","items":[[6,"Собраны обновлённые раздельные письменные согласия родителей: отдельно на обработку ПД ребёнка (НОБД / «Balazhan» / соцпаспорт) и отдельно на ПД самого родителя."],[7,"Собраны письменные согласия работников на публикацию ФИО, фото, должностей и контактов (особенно личных телефонов) на сайте и в соцсетях школы."],[8,"Бумажные личные дела, копии документов, списки ИИН и соцпаспорта хранятся в закрываемых шкафах с ограниченным доступом."],[9,"В общешкольных и классных чатах (WhatsApp / Telegram) не пересылаются списки ИИН, медицинские справки, фото удостоверений и чувствительные данные семей."],[10,"На рабочих столах общих компьютеров и в открытых сетевых папках отсутствуют незащищённые выгрузки баз данных учащихся и работников."]]},{"title":"Раздел 3. Школьный сайт, соцсети и защита от фишинга / фейковых аккаунтов","items":[[11,"На официальном сайте школы в разделе контактов и госуслуг указаны служебные телефоны и официальная почта (без лишней публикации личных мобильных номеров)."],[12,"Официальные аккаунты школы в Instagram, Facebook и мессенджерах защищены двухфакторной аутентификацией, список администраторов актуален."],[13,"Коллектив предупреждён о схеме мошенничества с фейковыми аккаунтами «директора / завуча» в WhatsApp и Telegram (памятка разослана в чат)."],[14,"Закреплён единый канал проверки срочных распоряжений руководства (подтверждение звонком по обычному сотовому номеру или в приёмную)."],[15,"На сайте школы нет устаревших файлов с избыточными персональными данными, битых ссылок и сторонних подозрительных скриптов."]]},{"title":"Раздел 4. Контент-фильтрация, Wi-Fi и безопасность в кабинете информатики","items":[[16,"В школе работает контент-фильтрация сети Интернет; проверена блокировка запрещённых, экстремистских, суицидальных и игровых ресурсов."],[17,"Ведётся Журнал / Акт ежемесячной проверки работы контент-фильтрации за 2027 год с подписью ответственного."],[18,"Административная сеть Wi-Fi отделена от гостевого/учебного доступа; заводские пароли на роутерах и точках доступа изменены."],[19,"На ученических ПК в кабинете информатики используются ограниченные учётные записи без прав администратора."],[20,"Утверждены и размещены Правила работы в кабинете информатики и эксплуатации компьютерной и интерактивной техники."]]},{"title":"Раздел 5. Резервное копирование и антивирусная защита административных ПК","items":[[21,"На компьютерах директора, секретаря, бухгалтерии, кадровика и замдиректоров установлен и регулярно обновляется лицензионный антивирус."],[22,"Настроено регулярное (не реже 1 раза в месяц) резервное копирование ключевых школьных документов, приказов и баз данных."],[23,"Резервные копии хранятся на отдельном защищённом носителе (внешний диск / защищённое хранилище), а не только на том же ПК."],[24,"Включена автоматическая блокировка экрана административных ПК при простое (5–10 минут) с выходом по паролю."],[25,"Используется лицензионное или официально разрешённое ПО; неизвестные флеш-накопители проверяются антивирусом перед открытием."]]},{"title":"Раздел 6. Инструктаж педагогов, профилактика кибербуллинга и готовность к инциденту","items":[[26,"Проведён плановый инструктаж педагогов и технического персонала по информационной и цифровой безопасности с фиксацией в Листе ознакомления."],[27,"Утверждён и доведён до классных руководителей Алгоритм действий при выявлении кибербуллинга (с участием психолога, соцпедагога и номером 111)."],[28,"В плане воспитательной работы на 2027 год предусмотрены классные часы и родительские собрания по цифровой безопасности детей."],[29,"Определён понятный порядок действий при инциденте (взлом аккаунта, утечка данных, фишинг): кому сообщать, как фиксировать, как блокировать доступ."],[30,"На информационном стенде / сайте школы размещены актуальные памятки и QR-справочник для родителей и педагогов."]]}];
+  function getEl(id) { return document.getElementById(id); }
+  let state = { schoolName: '', region: '', date: '', inspector: '', director: '', summary: '', items: {} };
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = Object.assign(state, parsed);
+          if (!state.items || typeof state.items !== 'object') state.items = {};
+        }
+      }
+    } catch (e) {}
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const hint = getEl('autosaveHint');
+      if (hint) hint.textContent = 'Черновик автоматически сохранён в браузере';
+    } catch (e) {}
+  }
+  function computeStats() {
+    let answered = 0, yes = 0, part = 0, no = 0;
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const items = SECTIONS[i].items;
+      for (let j = 0; j < items.length; j++) {
+        const st = (state.items[String(items[j][0])] || {}).status || '';
+        if (st === 'yes') { answered++; yes++; }
+        else if (st === 'part') { answered++; part++; }
+        else if (st === 'no') { answered++; no++; }
+      }
+    }
+    const points = yes * 2 + part * 1;
+    const percent = Math.round(((yes * 1 + part * 0.5) / 30) * 100);
+    let levelKey = 'none', levelLabel = 'Ожидает заполнения';
+    if (answered > 0) {
+      if (percent >= 85) { levelKey = 'high'; levelLabel = 'Высокий уровень готовности (85–100%)'; }
+      else if (percent >= 65) { levelKey = 'mid'; levelLabel = 'Средний уровень (65–84%, точечные меры)'; }
+      else { levelKey = 'low'; levelLabel = 'Требует срочных мер (ниже 65%)'; }
+    }
+    return { answered: answered, yes: yes, part: part, no: no, points: points, percent: percent, levelKey: levelKey, levelLabel: levelLabel };
+  }
+  function updateStatsUI() {
+    const s = computeStats();
+    if (getEl('statAnswered')) getEl('statAnswered').textContent = s.answered + ' / 30';
+    if (getEl('statYes')) getEl('statYes').textContent = String(s.yes);
+    if (getEl('statPart')) getEl('statPart').textContent = String(s.part);
+    if (getEl('statNo')) getEl('statNo').textContent = String(s.no);
+    if (getEl('statPercent')) getEl('statPercent').textContent = s.percent + '%';
+    if (getEl('statPoints')) getEl('statPoints').textContent = s.points + ' / 60 б.';
+    const fill = getEl('vshkProgressFill');
+    if (fill) fill.style.width = Math.round((s.answered / 30) * 100) + '%';
+    const badge = getEl('statLevelBadge');
+    if (badge) {
+      badge.textContent = s.levelLabel;
+      badge.className = 'vshk-level-badge' + (s.levelKey === 'high' ? ' lvl-high' : s.levelKey === 'mid' ? ' lvl-mid' : s.levelKey === 'low' ? ' lvl-low' : '');
+    }
+    SECTIONS.forEach(function(sec, sIdx) {
+      let done = 0;
+      sec.items.forEach(function(it) { if ((state.items[String(it[0])] || {}).status) done++; });
+      const cEl = getEl('secCounter_' + sIdx);
+      if (cEl) cEl.textContent = 'Отмечено: ' + done + ' / ' + sec.items.length;
+    });
+  }
+  function renderChecklist() {
+    const root = getEl('checklistSectionsRoot');
+    if (!root) return;
+    root.innerHTML = '';
+    SECTIONS.forEach(function(sec, sIdx) {
+      const card = document.createElement('section');
+      card.className = 'chk-section-card';
+      const head = document.createElement('div');
+      head.className = 'chk-section-head';
+      const h3 = document.createElement('h3');
+      h3.textContent = sec.title;
+      const cnt = document.createElement('span');
+      cnt.className = 'chk-sec-counter';
+      cnt.id = 'secCounter_' + sIdx;
+      cnt.textContent = 'Отмечено: 0 / ' + sec.items.length;
+      head.appendChild(h3);
+      head.appendChild(cnt);
+      card.appendChild(head);
+      sec.items.forEach(function(it) {
+        const num = it[0], text = it[1], key = String(num);
+        const cur = state.items[key] || { status: '', comment: '' };
+        const row = document.createElement('div');
+        row.className = 'chk-item';
+        const numEl = document.createElement('div');
+        numEl.className = 'chk-num';
+        numEl.textContent = String(num);
+        const body = document.createElement('div');
+        const txt = document.createElement('div');
+        txt.className = 'chk-item-text';
+        txt.textContent = text;
+        const controls = document.createElement('div');
+        controls.className = 'chk-item-controls';
+        const group = document.createElement('div');
+        group.className = 'status-group';
+        const btns = [['yes', 'Да', 'active-yes'], ['part', 'Частично', 'active-part'], ['no', 'Нет', 'active-no']];
+        const btnEls = {};
+        btns.forEach(function(bSpec) {
+          const val = bSpec[0], label = bSpec[1], activeCls = bSpec[2];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'st-btn' + (cur.status === val ? ' ' + activeCls : '');
+          b.textContent = label;
+          b.dataset.item = key;
+          b.dataset.val = val;
+          b.addEventListener('click', function() {
+            if (!state.items[key]) state.items[key] = { status: '', comment: '' };
+            state.items[key].status = (state.items[key].status === val) ? '' : val;
+            btns.forEach(function(s2) { btnEls[s2[0]].classList.toggle(s2[2], state.items[key].status === s2[0]); });
+            saveState();
+            updateStatsUI();
+          });
+          btnEls[val] = b;
+          group.appendChild(b);
+        });
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'chk-comment-input';
+        inp.placeholder = 'Комментарий / срок устранения';
+        inp.value = cur.comment || '';
+        inp.dataset.commentFor = key;
+        inp.addEventListener('input', function(e) {
+          if (!state.items[key]) state.items[key] = { status: '', comment: '' };
+          state.items[key].comment = e.target.value;
+          saveState();
+        });
+        controls.appendChild(group);
+        controls.appendChild(inp);
+        body.appendChild(txt);
+        body.appendChild(controls);
+        row.appendChild(numEl);
+        row.appendChild(body);
+        card.appendChild(row);
+      });
+      root.appendChild(card);
+    });
+    updateStatsUI();
+  }
+  function bindPassport() {
+    const fields = [['chkSchoolName', 'schoolName'], ['chkRegion', 'region'], ['chkDate', 'date'], ['chkInspector', 'inspector'], ['chkDirector', 'director'], ['chkSummary', 'summary']];
+    fields.forEach(function(f) {
+      const el = getEl(f[0]);
+      if (!el) return;
+      el.value = state[f[1]] || '';
+      el.addEventListener('input', function(e) { state[f[1]] = e.target.value; saveState(); });
+    });
+  }
+  function generateAutoSummary() {
+    const s = computeStats();
+    const noList = [], partList = [];
+    SECTIONS.forEach(function(sec) {
+      sec.items.forEach(function(it) {
+        const num = it[0], text = it[1];
+        const entry = state.items[String(num)] || {};
+        const shortText = text.length > 95 ? text.slice(0, 92).trim() + '…' : text;
+        const note = entry.comment ? ' (комментарий: ' + entry.comment + ')' : '';
+        if (entry.status === 'no') noList.push('п. ' + num + ': ' + shortText + note);
+        else if (entry.status === 'part') partList.push('п. ' + num + ': ' + shortText + note);
+      });
+    });
+    const schoolStr = state.schoolName ? 'по ' + state.schoolName : 'по организации образования';
+    const dateStr = state.date ? ' от ' + state.date : '';
+    const parts = [
+      'По итогам проверки цифровой безопасности ' + schoolStr + dateStr + ' заполнено ' + s.answered + ' из 30 пунктов («Да» — ' + s.yes + ', «Частично» — ' + s.part + ', «Нет» — ' + s.no + '). Набрано ' + s.points + ' из 60 баллов, уровень цифровой готовности составляет ' + s.percent + '% (' + s.levelLabel + ').'
+    ];
+    if (noList.length > 0) parts.push('Приоритетные меры (устранить в первоочередном порядке в течение 14 рабочих дней):\n- ' + noList.join('\n- '));
+    if (partList.length > 0) parts.push('Пункты, требующие плановой доработки в 1-м полугодии 2027 года:\n- ' + partList.join('\n- '));
+    if (noList.length === 0 && partList.length === 0 && s.answered > 0) parts.push('Критических нарушений не выявлено. Рекомендуется поддерживать плановый ежемесячный контроль контент-фильтрации, ЭЦП и резервного копирования.');
+    const finalTxt = parts.join('\n\n');
+    state.summary = finalTxt;
+    const ta = getEl('chkSummary');
+    if (ta) ta.value = finalTxt;
+    saveState();
+    if (typeof showToast === 'function') showToast('Итоговый вывод для справки ВШК сформирован!');
+  }
+  function downloadFilledDocx() {
+    const s = computeStats();
+    const payload = {
+      schoolName: state.schoolName, region: state.region, date: state.date,
+      inspector: state.inspector, director: state.director, summary: state.summary, stats: s,
+      sections: SECTIONS.map(function(sec) {
+        return {
+          title: sec.title,
+          items: sec.items.map(function(it) {
+            const entry = state.items[String(it[0])] || {};
+            return { num: it[0], text: it[1], status: entry.status || '', comment: entry.comment || '' };
+          })
+        };
+      })
+    };
+    const bytes = PureZipDocx.generateChecklistDocx(payload);
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Chek_list_cifrovaya_bezopasnost_2027_zapolnenny.docx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    if (typeof showToast === 'function') showToast('Заполненный чек-лист Word (.docx) скачан!');
+  }
+  function clearChecklist() {
+    state = { schoolName: '', region: '', date: '', inspector: '', director: '', summary: '', items: {} };
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    bindPassport();
+    renderChecklist();
+    const hint = getEl('autosaveHint');
+    if (hint) hint.textContent = 'Форма очищена';
+    if (typeof showToast === 'function') showToast('Форма чек-листа очищена');
+  }
+  loadState();
+  bindPassport();
+  renderChecklist();
+  if (getEl('btnAutoSummary')) getEl('btnAutoSummary').addEventListener('click', generateAutoSummary);
+  if (getEl('btnDownloadFilledDocx')) getEl('btnDownloadFilledDocx').addEventListener('click', downloadFilledDocx);
+  if (getEl('btnDownloadFilledDocxTop')) getEl('btnDownloadFilledDocxTop').addEventListener('click', downloadFilledDocx);
+  if (getEl('btnClearChecklist')) getEl('btnClearChecklist').addEventListener('click', clearChecklist);
+  const tabBtns = document.querySelectorAll('.portal-tab-btn');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.toggle('active', p.id === 'tab-' + target); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
